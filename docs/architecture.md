@@ -18,6 +18,7 @@
 | 10.0.1.0/24 | Адрес vtep для MLAG | Последний октет равен:<br> - min(M,N) для leaf-M + leaf-N |
 | 10.255.1.0/24 | leaf-N <-> spine-1 /31 p2p | Последний октет равен:<br> - для leaf-N = Nx2 - 1<br> - для spine = Nx2 - 2 |
 | 10.255.2.0/24 | leaf-N <-> spine-2 /31 p2p | Последний октет равен:<br> - для leaf-N = Nx2 - 1<br> - для spine = Nx2 - 2 |
+| IPv6 link-local | MLAG peerlink | |
 
 
 <h2 align="left">
