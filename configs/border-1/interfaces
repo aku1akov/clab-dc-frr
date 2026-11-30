@@ -1,0 +1,83 @@
+auto lo
+iface lo inet loopback
+    address 10.0.0.201/32
+
+auto mgmt
+iface mgmt
+    vrf-table auto
+
+auto Customer10
+iface Customer10
+    vrf-table auto
+
+auto Customer20
+iface Customer20
+    vrf-table auto
+
+auto Customer30
+iface Customer30
+    vrf-table auto
+
+auto eth0
+iface eth0  inet dhcp
+    vrf mgmt
+
+auto bridge
+iface bridge
+    mtu 9200
+    bridge-ports vtep0
+    bridge-vlan-aware yes
+    bridge-vids 4010 4020 4030
+
+auto vtep0
+iface vtep0
+    mtu 9200
+    vxlan-svd yes
+    vxlan-local-tunnelip 10.0.0.201
+    bridge-learning off
+    bridge-arp-nd-suppress on
+    mstpctl-bpduguard yes
+    mstpctl-portbpdufilter yes
+    bridge-vlan-vni-map 4010=4010 4020=4020 4030=4030
+
+auto vlan4010
+iface vlan4010
+    mtu 9200
+    vrf Customer10
+    vlan-raw-device bridge
+    vlan-id 4010
+
+auto vlan4020
+iface vlan4020
+    mtu 9200
+    vrf Customer20
+    vlan-raw-device bridge
+    vlan-id 4020
+
+auto vlan4030
+iface vlan4030
+    mtu 9200
+    vrf Customer30
+    vlan-raw-device bridge
+    vlan-id 4030
+
+auto swp3
+iface swp3
+
+auto swp3.10
+iface swp3.10
+    address 172.16.10.1/30
+    vrf Customer10
+    vlan-raw-device swp3
+
+auto swp3.20
+iface swp3.20
+    address 172.16.20.1/30
+    vrf Customer20
+    vlan-raw-device swp3
+
+auto swp3.30
+iface swp3.30
+    address 172.16.30.1/30
+    vrf Customer30
+    vlan-raw-device swp3
