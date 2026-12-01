@@ -1,10 +1,10 @@
-<h2 align="center">
+<h2 align="left">
 Схема соединений
 </h2>
 
 ![Topology](./topo.clab.svg)
 
-<h2 align="center">
+<h2 align="left">
 Таблицы используемых значений
 </h2>
 <h3 align="left">
