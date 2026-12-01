@@ -125,4 +125,4 @@ iface plink.4094
     clagd-peer-ip linklocal
     clagd-sys-mac 44:38:39:BE:EF:11
     clagd-priority 2048
-    clagd-args --initDelay 30
+    clagd-args --initDelay 10
