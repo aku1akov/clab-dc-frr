@@ -1,5 +1,5 @@
 <h1 align="center">
-Схема физических соединений
+Схема соединений
 </h1>
 
 ![Topology](./topo.clab.svg)
