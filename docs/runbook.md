@@ -54,6 +54,12 @@ docker exec -it leaf-4 vtysh -c "show evpn es"
 ```
 
 10. Повторная проверка базовой связности аналогично п. 6.
+```
+docker exec -it host-1 sh -c "ping -c 2 10.10.10.1"
+docker exec -it host-1 sh -c "ping -c 2 10.10.10.104"
+docker exec -it host-2 sh -c "ping -c 2 10.10.10.105"
+docker exec -it host-3 sh -c "ping -c 2 10.10.30.206"
+```
 
 11. Остановка стенда
 ```
