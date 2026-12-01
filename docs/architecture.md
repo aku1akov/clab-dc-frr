@@ -1,15 +1,15 @@
-<h1 align="center">
-Схема физических соединений
-</h1>
+<h2 align="left">
+Схема соединений
+</h2>
 
 ![Topology](./topo.clab.svg)
 
-<h1 align="center">
-Таблицы используемых значений
-</h1>
 <h2 align="left">
-Инфраструктурные адреса
+Таблицы используемых значений
 </h2>
+<h3 align="left">
+Инфраструктурные адреса
+</h3>
 
 | Сеть | Назначение | Принцип назначения |
 | - | - | - |
@@ -21,9 +21,9 @@
 | IPv6 link-local | MLAG peerlink | |
 
 
-<h2 align="left">
+<h3 align="left">
 Клиентские включения
-</h2>
+</h3>
 
 | VLAN | L2VNI | L3VNI | VRF | Network | L2VNI RT | L3VNI RT | Host |
 | -    | -     | -     | -   | -       | -        | -        | -    |
