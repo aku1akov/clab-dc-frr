@@ -1,0 +1,7 @@
+clab-dc-fabric/.state.clab.yaml
+clab-dc-fabric/ansible-inventory.yml
+clab-dc-fabric/authorized_keys
+clab-dc-fabric/nornir-simple-inventory.yml
+clab-dc-fabric/topology-data.json
+clab-dc-fabric/.tls/ca/ca.key
+clab-dc-fabric/.tls/ca/ca.pem
