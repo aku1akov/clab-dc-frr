@@ -1,4 +1,9 @@
-1. Копирование репозитория и запуск стенда:
+0. Требования:
+- Linux (Ubuntu/Debian);
+- Docker
+- Containerlab
+
+2. Копирование репозитория и запуск стенда:
 ```
 git clone https://github.com/aku1akov/clab-dc-frr.git
 cd clab-dc-frr
