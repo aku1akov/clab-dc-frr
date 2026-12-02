@@ -6,135 +6,70 @@ mgmt:
   ipv4-subnet: 192.168.100.0/24
 
 topology:
+
   defaults:
     kind: linux
-    image: quay.io/frrouting/frr:10.2.1
-    #kind: cvx
-    #image: networkop/cx:5.3.0
+    image: quay.io/frrouting/frr:containerlab-10.7.1
+    binds:
+      - configs/common/daemons:/etc/frr/daemons
+      - configs/common/setup.sh:/tmp/setup.sh
 
   nodes:
+
     spine-1:
       mgmt-ipv4: 192.168.100.101
       binds:
-        - configs/daemons:/etc/frr/daemons
         - configs/spine-1/frr.conf:/etc/frr/frr.conf
+
     spine-2:
       mgmt-ipv4: 192.168.100.102
       binds:
-        - configs/daemons:/etc/frr/daemons
         - configs/spine-2/frr.conf:/etc/frr/frr.conf
+
     leaf-1:
-      mgmt-ipv4: 192.168.100.21
-      kind: cvx
-      image: networkop/cx:5.3.0
+      mgmt-ipv4: 192.168.100.11
       binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/leaf-1/interfaces:/etc/network/interfaces
         - configs/leaf-1/frr.conf:/etc/frr/frr.conf
+      exec:
+        - /tmp/setup.sh
+
     leaf-2:
-      mgmt-ipv4: 192.168.100.22
-      kind: cvx
-      image: networkop/cx:5.3.0
+      mgmt-ipv4: 192.168.100.12
       binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/leaf-2/interfaces:/etc/network/interfaces
         - configs/leaf-2/frr.conf:/etc/frr/frr.conf
+      exec:
+        - /tmp/setup.sh
+
     leaf-3:
-      mgmt-ipv4: 192.168.100.23
-      kind: cvx
-      image: networkop/cx:5.3.0
+      mgmt-ipv4: 192.168.100.13
       binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/leaf-3/interfaces:/etc/network/interfaces
         - configs/leaf-3/frr.conf:/etc/frr/frr.conf
+      #  - configs/common/setup.sh:/tmp/setup.sh
+      exec:
+        - /tmp/setup.sh
+      
     leaf-4:
-      mgmt-ipv4: 192.168.100.24
-      kind: cvx
-      image: networkop/cx:5.3.0
+      mgmt-ipv4: 192.168.100.14
       binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/leaf-4/interfaces:/etc/network/interfaces
         - configs/leaf-4/frr.conf:/etc/frr/frr.conf
-    border-1:
-      mgmt-ipv4: 192.168.100.251
-      kind: cvx
-      image: networkop/cx:5.3.0
-      binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/border-1/interfaces:/etc/network/interfaces
-        - configs/border-1/frr.conf:/etc/frr/frr.conf
-    host-1:
-      mgmt-ipv4: 192.168.100.201
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-1/interfaces:/etc/network/interfaces
-    host-2:
-      mgmt-ipv4: 192.168.100.202
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-2/interfaces:/etc/network/interfaces
-    host-3:
-      mgmt-ipv4: 192.168.100.203
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-3/interfaces:/etc/network/interfaces 
-    host-4:
-      mgmt-ipv4: 192.168.100.204
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-4/interfaces:/etc/network/interfaces
-    host-5:
-      mgmt-ipv4: 192.168.100.205
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-5/interfaces:/etc/network/interfaces
-    host-6:
-      mgmt-ipv4: 192.168.100.206
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-6/interfaces:/etc/network/interfaces
+      exec:
+        - /tmp/setup.sh
 
   links:
-    - endpoints: ["leaf-1:swp1", "spine-1:eth1"]
-    - endpoints: ["leaf-1:swp2", "spine-2:eth1"]
+    - endpoints: ["leaf-1:eth1", "spine-1:eth1"]
+    - endpoints: ["leaf-1:eth2", "spine-2:eth1"]
+  
+    - endpoints: ["leaf-2:eth1", "spine-1:eth2"]
+    - endpoints: ["leaf-2:eth2", "spine-2:eth2"]
 
-    - endpoints: ["leaf-2:swp1", "spine-1:eth2"]
-    - endpoints: ["leaf-2:swp2", "spine-2:eth2"]
+    - endpoints: ["leaf-3:eth1", "spine-1:eth3"]
+    - endpoints: ["leaf-3:eth2", "spine-2:eth3"]
 
-    - endpoints: ["leaf-3:swp1", "spine-1:eth3"]
-    - endpoints: ["leaf-3:swp2", "spine-2:eth3"]
+    - endpoints: ["leaf-4:eth1", "spine-1:eth4"]
+    - endpoints: ["leaf-4:eth2", "spine-2:eth4"]
 
-    - endpoints: ["leaf-4:swp1", "spine-1:eth4"]
-    - endpoints: ["leaf-4:swp2", "spine-2:eth4"]
+    - endpoints: ["leaf-1:eth5", "leaf-2:eth5"]
+    - endpoints: ["leaf-1:eth6", "leaf-2:eth6"]
 
-    - endpoints: ["border-1:swp1", "spine-1:eth5"]
-    - endpoints: ["border-1:swp2", "spine-2:eth5"]
-
-    - endpoints: ["border-1:swp3", "spine-1:eth7"]
-
-    - endpoints: ["leaf-1:swp3", "leaf-2:swp3"]
-    - endpoints: ["leaf-1:swp4", "leaf-2:swp4"]
-
-    - endpoints: ["host-1:eth1", "leaf-1:swp5"]
-    - endpoints: ["host-1:eth2", "leaf-2:swp5"]
-
-    - endpoints: ["host-2:eth1", "leaf-1:swp6"]
-    - endpoints: ["host-2:eth2", "leaf-2:swp6"]
-
-    - endpoints: ["host-3:eth1", "leaf-1:swp7"]
-    - endpoints: ["host-3:eth2", "leaf-2:swp7"]
-
-    - endpoints: ["host-4:eth1", "leaf-3:swp5"]
-    - endpoints: ["host-4:eth2", "leaf-4:swp5"]
-
-    - endpoints: ["host-5:eth1", "leaf-3:swp6"]
-    - endpoints: ["host-5:eth2", "leaf-4:swp6"]
-
-    - endpoints: ["host-6:eth1", "leaf-3:swp7"]
-    - endpoints: ["host-6:eth2", "leaf-4:swp7"]
+    - endpoints: ["leaf-3:eth5", "leaf-4:eth5"]
+    - endpoints: ["leaf-3:eth6", "leaf-4:eth6"]
