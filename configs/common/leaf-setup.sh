@@ -2,15 +2,15 @@
 
 # 
 sysctl -qw net.ipv4.ip_forward=1
-sysctl -qw net.ipv4.tcp_l3mdev_accept=1
-sysctl -qw net.ipv4.udp_l3mdev_accept=1
-sysctl -qw net.ipv4.conf.all.arp_ignore=1
-sysctl -qw net.ipv4.conf.all.arp_notify=1
-sysctl -qw net.ipv4.conf.all.arp_announce=2
+# sysctl -qw net.ipv4.tcp_l3mdev_accept=1
+# sysctl -qw net.ipv4.udp_l3mdev_accept=1
+# sysctl -qw net.ipv4.conf.all.arp_ignore=1
+# sysctl -qw net.ipv4.conf.all.arp_notify=1
+# sysctl -qw net.ipv4.conf.all.arp_announce=2
 sysctl -qw net.ipv6.conf.all.disable_ipv6=1
-sysctl -qw net.ipv4.conf.default.arp_notify=1
-sysctl -qw net.ipv4.conf.default.arp_ignore=1
-sysctl -qw net.ipv4.conf.default.arp_announce=2
+# sysctl -qw net.ipv4.conf.default.arp_notify=1
+# sysctl -qw net.ipv4.conf.default.arp_ignore=1
+# sysctl -qw net.ipv4.conf.default.arp_announce=2
 sysctl -qw net.ipv6.conf.default.disable_ipv6=1
 
 #num=${HOSTNAME#*-}
