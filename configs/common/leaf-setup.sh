@@ -1,26 +1,26 @@
 #!/bin/sh
 
-# 
+# setup sysctl params
 sysctl -qw net.ipv4.ip_forward=1
-# sysctl -qw net.ipv4.tcp_l3mdev_accept=1
-# sysctl -qw net.ipv4.udp_l3mdev_accept=1
-# sysctl -qw net.ipv4.conf.all.arp_ignore=1
-# sysctl -qw net.ipv4.conf.all.arp_notify=1
-# sysctl -qw net.ipv4.conf.all.arp_announce=2
+sysctl -qw net.ipv4.tcp_l3mdev_accept=1
+sysctl -qw net.ipv4.udp_l3mdev_accept=1
+sysctl -qw net.ipv4.conf.all.arp_ignore=1
+sysctl -qw net.ipv4.conf.all.arp_notify=1
+sysctl -qw net.ipv4.conf.all.arp_announce=2
 sysctl -qw net.ipv6.conf.all.disable_ipv6=1
-# sysctl -qw net.ipv4.conf.default.arp_notify=1
-# sysctl -qw net.ipv4.conf.default.arp_ignore=1
-# sysctl -qw net.ipv4.conf.default.arp_announce=2
+sysctl -qw net.ipv4.conf.default.arp_notify=1
+sysctl -qw net.ipv4.conf.default.arp_ignore=1
+sysctl -qw net.ipv4.conf.default.arp_announce=2
 sysctl -qw net.ipv6.conf.default.disable_ipv6=1
 
-#num=${HOSTNAME#*-}
+# num=${HOSTNAME#*-}
 num=$1
 
 # Создание mgmt VRF
 ip link add mgmt type vrf table 1001
 ip link set mgmt up
-
 ip link set eth0 master mgmt up
+# ip route add default vrf mgmt via 192.168.100.1
 
 # Создание VLAN-aware моста
 ip link add bridge0 type bridge vlan_filtering 1 vlan_default_pvid 0 mcast_snooping 0

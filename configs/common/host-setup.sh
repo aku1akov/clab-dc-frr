@@ -8,7 +8,7 @@ apk add -q --no-cache iproute2
 ip link add mgmt type vrf table 1001
 ip link set mgmt up
 ip link set eth0 master mgmt up
-#ip route add default vrf mgmt via 192.168.100.1
+ip route add default vrf mgmt via 192.168.100.1
 
 ip link add bond0 type bond mode 802.3ad lacp_rate fast min_links 1
 ip link set eth1 down 
