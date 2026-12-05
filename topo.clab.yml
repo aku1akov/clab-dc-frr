@@ -8,76 +8,91 @@ mgmt:
 topology:
 
   defaults:
-    kind: linux
-    image: quay.io/frrouting/frr:containerlab-10.7.1
-    binds:
-      - configs/common/daemons:/etc/frr/daemons
-      - configs/common/leaf-setup.sh:/tmp/leaf-setup.sh
-      - configs/common/host-setup.sh:/tmp/host-setup.sh
+    # graph drawio 
+    labels:
+      graph-icon: switch
+
+  kinds:
+    frr:
+      image: quay.io/frrouting/frr:containerlab-10.7.1
+      startup-config: configs/__clabNodeName__/frr.conf
+      daemons:
+        - bgpd
+    
+    linux:
+      image: alpine:latest
+
+  groups:
+    spine:
+      kind: frr
+      labels:
+        graph-level: 10
+
+    leaf:
+      kind: frr
+      labels:
+        graph-level: 5
+      binds:
+        - configs/common/leaf-setup.sh:/tmp/leaf-setup.sh
+
+    server:
+      kind: linux
+      labels:
+        graph-level: 1
+        graph-icon: host
+      binds:
+        - configs/common/host-setup.sh:/tmp/host-setup.sh
+      exec:
+        - /tmp/host-setup.sh
 
   nodes:
-
     spine-1:
       mgmt-ipv4: 192.168.100.101
-      binds:
-        - configs/spine-1/frr.conf:/etc/frr/frr.conf
+      group: spine
 
     spine-2:
       mgmt-ipv4: 192.168.100.102
-      binds:
-        - configs/spine-2/frr.conf:/etc/frr/frr.conf
+      group: spine
 
     leaf-1:
       mgmt-ipv4: 192.168.100.111
-      binds:
-        - configs/leaf-1/frr.conf:/etc/frr/frr.conf
+      group: leaf
       exec:
         - /tmp/leaf-setup.sh 1 12
 
     leaf-2:
       mgmt-ipv4: 192.168.100.112
-      binds:
-        - configs/leaf-2/frr.conf:/etc/frr/frr.conf
+      group: leaf
       exec:
         - /tmp/leaf-setup.sh 2 12
 
     leaf-3:
       mgmt-ipv4: 192.168.100.113
-      binds:
-        - configs/leaf-3/frr.conf:/etc/frr/frr.conf
+      group: leaf
       exec:
         - /tmp/leaf-setup.sh 3 34
 
     leaf-4:
       mgmt-ipv4: 192.168.100.114
-      binds:
-        - configs/leaf-4/frr.conf:/etc/frr/frr.conf
+      group: leaf
       exec:
         - /tmp/leaf-setup.sh 4 34
 
     host-1:
       mgmt-ipv4: 192.168.100.11
-      image: alpine:latest
-      exec:
-        - /tmp/host-setup.sh
+      group: server
 
     host-2:
       mgmt-ipv4: 192.168.100.12
-      image: alpine:latest
-      exec:
-        - /tmp/host-setup.sh
+      group: server
   
     host-3:
       mgmt-ipv4: 192.168.100.13
-      image: alpine:latest
-      exec:
-        - /tmp/host-setup.sh
+      group: server
 
     host-4:
       mgmt-ipv4: 192.168.100.14
-      image: alpine:latest
-      exec:
-        - /tmp/host-setup.sh
+      group: server
 
   links:
     - endpoints: ["leaf-1:eth1", "spine-1:eth1"]

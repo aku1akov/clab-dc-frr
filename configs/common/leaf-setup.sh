@@ -86,5 +86,5 @@ ip addr add 10.255.2.$((num * 2 - 1))/31 dev eth2
 ip link set vxlan0 type vxlan local 10.0.0.$num
 
 # Назначение физических IP на SVI
-ip addr add 10.10.10.25$num/32 dev vlan10
-ip addr add 10.10.10.25$num/32 dev vlan20
+ip addr add 10.10.10.25$num/24 dev vlan10
+ip addr add 10.10.10.25$num/24 dev vlan20
