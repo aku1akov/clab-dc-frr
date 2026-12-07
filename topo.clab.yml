@@ -8,97 +8,83 @@ mgmt:
 topology:
   defaults:
     kind: linux
-    image: quay.io/frrouting/frr:10.2.1
-    #kind: cvx
-    #image: networkop/cx:5.3.0
+
+  kinds:
+    cvx:
+      image: networkop/cx:5.3.0
+
+  groups:
+    spine:
+      image: quay.io/frrouting/frr:10.2.1
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/__clabNodeName__/frr.conf:/etc/frr/frr.conf
+
+    leaf:
+      kind: cvx
+      image: networkop/cx:5.3.0
+      binds:
+        - configs/daemons:/etc/frr/daemons
+        - configs/__clabNodeName__/frr.conf:/etc/frr/frr.conf
+        - configs/__clabNodeName__/interfaces:/etc/network/interfaces
+
+    server:
+      image: networkop/host:ifreload
+      binds:
+        - configs/__clabNodeName__/interfaces:/etc/network/interfaces
 
   nodes:
     spine-1:
       mgmt-ipv4: 192.168.100.101
-      binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/spine-1/frr.conf:/etc/frr/frr.conf
+      group: spine
+
     spine-2:
       mgmt-ipv4: 192.168.100.102
-      binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/spine-2/frr.conf:/etc/frr/frr.conf
+      group: spine
+
     leaf-1:
       mgmt-ipv4: 192.168.100.21
-      kind: cvx
-      image: networkop/cx:5.3.0
-      binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/leaf-1/interfaces:/etc/network/interfaces
-        - configs/leaf-1/frr.conf:/etc/frr/frr.conf
+      group: leaf
+
     leaf-2:
       mgmt-ipv4: 192.168.100.22
-      kind: cvx
-      image: networkop/cx:5.3.0
-      binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/leaf-2/interfaces:/etc/network/interfaces
-        - configs/leaf-2/frr.conf:/etc/frr/frr.conf
+      group: leaf
+
     leaf-3:
       mgmt-ipv4: 192.168.100.23
-      kind: cvx
-      image: networkop/cx:5.3.0
-      binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/leaf-3/interfaces:/etc/network/interfaces
-        - configs/leaf-3/frr.conf:/etc/frr/frr.conf
+      group: leaf
+
     leaf-4:
       mgmt-ipv4: 192.168.100.24
-      kind: cvx
-      image: networkop/cx:5.3.0
-      binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/leaf-4/interfaces:/etc/network/interfaces
-        - configs/leaf-4/frr.conf:/etc/frr/frr.conf
+      group: leaf
+
     border-1:
       mgmt-ipv4: 192.168.100.251
-      kind: cvx
-      image: networkop/cx:5.3.0
-      binds:
-        - configs/daemons:/etc/frr/daemons
-        - configs/border-1/interfaces:/etc/network/interfaces
-        - configs/border-1/frr.conf:/etc/frr/frr.conf
+      group: leaf
+
     host-1:
       mgmt-ipv4: 192.168.100.201
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-1/interfaces:/etc/network/interfaces
+      group: server 
+
     host-2:
       mgmt-ipv4: 192.168.100.202
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-2/interfaces:/etc/network/interfaces
+      group: server 
+
     host-3:
       mgmt-ipv4: 192.168.100.203
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-3/interfaces:/etc/network/interfaces 
+      group: server 
+
     host-4:
       mgmt-ipv4: 192.168.100.204
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-4/interfaces:/etc/network/interfaces
+      group: server
+
     host-5:
       mgmt-ipv4: 192.168.100.205
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-5/interfaces:/etc/network/interfaces
+      group: server 
+
     host-6:
       mgmt-ipv4: 192.168.100.206
-      kind: linux
-      image: networkop/host:ifreload
-      binds:
-        - configs/host-6/interfaces:/etc/network/interfaces
+      group: server
 
   links:
     - endpoints: ["leaf-1:swp1", "spine-1:eth1"]
